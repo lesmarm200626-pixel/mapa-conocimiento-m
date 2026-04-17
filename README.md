@@ -578,3 +578,5 @@ python -m pip install --upgrade pip
 # Si hay conflicto de versiones, instalar sin versión fija
 pip install Flask requests
 ```
+#   m a p a - c o n o c i m i e n t o - m  
+ 
