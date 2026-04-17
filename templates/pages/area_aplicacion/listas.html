@@ -1,0 +1,29 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Áreas de Aplicación</h2>
+
+<a href="/area_aplicacion/crear">Crear nueva área</a>
+
+<table border="1">
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Acciones</th>
+</tr>
+
+{% for area in datos %}
+<tr>
+<td>{{ area.id }}</td>
+<td>{{ area.nombre }}</td>
+<td>
+<a href="/area_aplicacion/editar/{{area.id}}">Editar</a>
+<a href="/area_aplicacion/eliminar/{{area.id}}">Eliminar</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

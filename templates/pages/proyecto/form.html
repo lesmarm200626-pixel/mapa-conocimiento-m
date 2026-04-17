@@ -1,0 +1,100 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Proyecto</h2>
+
+<form method="POST">
+
+<label>ID</label>
+
+<input
+name="id"
+value="{{ id if id else '' }}"
+{% if id %}readonly{% endif %}
+required
+>
+
+<br><br>
+
+<label>Título</label>
+
+<input
+name="titulo"
+required
+>
+
+<br><br>
+
+<label>Resumen</label>
+
+<textarea
+name="resumen"
+required
+></textarea>
+
+<br><br>
+
+<label>Presupuesto</label>
+
+<input
+type="number"
+step="0.01"
+name="presupuesto"
+required
+>
+
+<br><br>
+
+<label>Tipo financiación</label>
+
+<input
+name="tipo_financiacion"
+required
+>
+
+<br><br>
+
+<label>Tipo fondos</label>
+
+<input
+name="tipo_fondos"
+required
+>
+
+<br><br>
+
+<label>Fecha inicio</label>
+
+<input
+type="date"
+name="fecha_inicio"
+required
+>
+
+<br><br>
+
+<label>Fecha fin</label>
+
+<input
+type="date"
+name="fecha_fin"
+>
+
+<br><br>
+<button type="submit">
+<br><br>
+
+<label>Área de conocimiento</label>
+
+<select name="id_area_conocimiento" required>
+  {% for area in areas %}
+    <option value="{{ area.id }}">{{ area.nombre }}</option>
+  {% endfor %}
+</select>
+Guardar
+</button>
+
+</form>
+
+{% endblock %}

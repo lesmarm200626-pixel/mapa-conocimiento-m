@@ -1,0 +1,46 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Líneas de Investigación</h2>
+
+<a href="/linea_investigacion/crear">
+Crear nueva línea
+</a>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Descripción</th>
+<th>Acciones</th>
+</tr>
+
+{% for l in datos %}
+
+<tr>
+
+<td>{{ l.id }}</td>
+<td>{{ l.nombre }}</td>
+<td>{{ l.descripcion }}</td>
+
+<td>
+
+<a href="/linea_investigacion/editar/{{ l.id }}">
+Editar
+</a>
+
+<a href="/linea_investigacion/eliminar/{{ l.id }}">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

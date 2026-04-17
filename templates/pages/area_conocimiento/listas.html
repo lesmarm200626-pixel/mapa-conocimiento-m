@@ -1,0 +1,33 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Áreas de Conocimiento</h2>
+
+<a href="/area_conocimiento/crear">Crear nueva área</a>
+
+<table border="1">
+<tr>
+<th>ID</th>
+<th>Gran Área</th>
+<th>Área</th>
+<th>Disciplina</th>
+<th>Acciones</th>
+</tr>
+
+{% for a in datos %}
+<tr>
+<td>{{ a.id }}</td>
+<td>{{ a.gran_area }}</td>
+<td>{{ a.area }}</td>
+<td>{{ a.disciplina }}</td>
+<td>
+<a href="/area_conocimiento/editar/{{a.id}}">Editar</a>
+<a href="/area_conocimiento/eliminar/{{a.id}}">Eliminar</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Tipo de Producto</h2>
+
+<form method="POST">
+
+<label>ID</label>
+
+<input
+name="id"
+value="{{ id if id else '' }}"
+{% if id %}readonly{% endif %}
+required
+>
+
+<br><br>
+
+<label>Categoría</label>
+
+<input
+name="categoria"
+value="{{ categoria if categoria else '' }}"
+required
+>
+
+<br><br>
+
+<label>Clase</label>
+
+<input
+name="clase"
+value="{{ clase if clase else '' }}"
+required
+>
+
+<br><br>
+
+<label>Nombre</label>
+
+<input
+name="nombre"
+value="{{ nombre if nombre else '' }}"
+required
+>
+
+<br><br>
+
+<label>Tipología</label>
+
+<input
+name="tipologia"
+value="{{ tipologia if tipologia else '' }}"
+required
+>
+
+<br><br>
+
+<button type="submit">
+<br><br>
+
+<label>Proyecto</label>
+
+<select name="id_proyecto" required>
+  {% for p in proyectos %}
+    <option value="{{ p.id }}">{{ p.titulo }}</option>
+  {% endfor %}
+</select>
+Guardar
+</button>
+
+</form>
+
+{% endblock %}

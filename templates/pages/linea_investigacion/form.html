@@ -1,0 +1,43 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Línea de Investigación</h2>
+
+<form method="POST">
+
+<label>Nombre</label>
+
+<input
+name="nombre"
+value="{{ nombre if nombre else '' }}"
+required
+>
+
+<br><br>
+
+<label>Descripción</label>
+
+<textarea
+name="descripcion"
+required
+>{{ descripcion if descripcion else '' }}</textarea>
+
+<br><br>
+
+<button type="submit">
+ <br><br>
+
+<label>Área de conocimiento</label>
+
+<select name="id_area_conocimiento" required>
+  {% for area in areas %}
+    <option value="{{ area.id }}">{{ area.nombre }}</option>
+  {% endfor %}
+</select>   
+Guardar
+</button>
+
+</form>
+
+{% endblock %}

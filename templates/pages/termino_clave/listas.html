@@ -1,0 +1,30 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Términos Clave</h2>
+
+<a href="/termino_clave/crear">Crear nuevo término</a>
+
+<table border="1">
+
+<tr>
+<th>Término</th>
+<th>Término Inglés</th>
+<th>Acciones</th>
+</tr>
+
+{% for t in datos %}
+<tr>
+<td>{{ t.termino }}</td>
+<td>{{ t.termino_ingles }}</td>
+<td>
+<a href="/termino_clave/editar/{{ t.termino }}">Editar</a>
+<a href="/termino_clave/eliminar/{{ t.termino }}">Eliminar</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

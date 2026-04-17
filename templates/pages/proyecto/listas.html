@@ -1,0 +1,56 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Proyectos</h2>
+
+<a href="/proyecto/crear">
+Crear nuevo proyecto
+</a>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Título</th>
+<th>Resumen</th>
+<th>Presupuesto</th>
+<th>Financiación</th>
+<th>Fondos</th>
+<th>Inicio</th>
+<th>Fin</th>
+<th>Acciones</th>
+</tr>
+
+{% for p in datos %}
+
+<tr>
+
+<td>{{ p.id }}</td>
+<td>{{ p.titulo }}</td>
+<td>{{ p.resumen }}</td>
+<td>{{ p.presupuesto }}</td>
+<td>{{ p.tipo_financiacion }}</td>
+<td>{{ p.tipo_fondos }}</td>
+<td>{{ p.fecha_inicio }}</td>
+<td>{{ p.fecha_fin }}</td>
+
+<td>
+
+<a href="/proyecto/editar/{{ p.id }}">
+Editar
+</a>
+
+<a href="/proyecto/eliminar/{{ p.id }}">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

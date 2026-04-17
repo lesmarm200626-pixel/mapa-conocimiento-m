@@ -1,0 +1,85 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Aliado</h2>
+
+<form method="POST">
+
+<label>NIT</label>
+
+<input
+name="nit"
+value="{{ nit if nit else '' }}"
+{% if nit %}readonly{% endif %}
+required
+>
+
+<br><br>
+
+<label>Razón Social</label>
+
+<input
+name="razon_social"
+value="{{ razon_social if razon_social else '' }}"
+required
+>
+
+<br><br>
+
+<label>Nombre Contacto</label>
+
+<input
+name="nombre_contacto"
+value="{{ nombre_contacto if nombre_contacto else '' }}"
+required
+>
+
+<br><br>
+
+<label>Correo</label>
+
+<input
+name="correo"
+value="{{ correo if correo else '' }}"
+required
+>
+
+<br><br>
+
+<label>Teléfono</label>
+
+<input
+name="telefono"
+value="{{ telefono if telefono else '' }}"
+required
+>
+
+<br><br>
+
+<label>Ciudad</label>
+
+<input
+name="ciudad"
+value="{{ ciudad if ciudad else '' }}"
+required
+>
+
+<br><br>
+
+<button type="submit">
+<br><br>
+
+<label>Tipo de producto</label>
+
+<select name="id_tipo_producto" required>
+  {% for t in tipos %}
+    <option value="{{ t.id }}">{{ t.nombre }}</option>
+  {% endfor %}
+</select>    
+Guardar
+</button>
+
+</form>
+
+{% endblock %}

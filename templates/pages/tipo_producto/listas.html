@@ -1,0 +1,50 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Tipos de Producto</h2>
+
+<a href="/tipo_producto/crear">
+Crear nuevo tipo de producto
+</a>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Categoría</th>
+<th>Clase</th>
+<th>Nombre</th>
+<th>Tipología</th>
+<th>Acciones</th>
+</tr>
+
+{% for t in datos %}
+
+<tr>
+
+<td>{{ t.id }}</td>
+<td>{{ t.categoria }}</td>
+<td>{{ t.clase }}</td>
+<td>{{ t.nombre }}</td>
+<td>{{ t.tipologia }}</td>
+
+<td>
+
+<a href="/tipo_producto/editar/{{ t.id }}">
+Editar
+</a>
+
+<a href="/tipo_producto/eliminar/{{ t.id }}">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

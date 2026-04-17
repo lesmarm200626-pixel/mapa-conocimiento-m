@@ -1,0 +1,43 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Objetivo de Desarrollo Sostenible</h2>
+
+<form method="POST">
+
+<label>ID</label>
+
+<input
+name="id"
+value="{{ id if id else '' }}"
+{% if id %}readonly{% endif %}
+>
+
+<br><br>
+
+<label>Nombre</label>
+
+<input
+name="nombre"
+value="{{ nombre if nombre else '' }}"
+>
+
+<br><br>
+
+<label>Categoria</label>
+
+<input
+name="categoria"
+value="{{ categoria if categoria else '' }}"
+>
+
+<br><br>
+
+<button type="submit">
+Guardar
+</button>
+
+</form>
+
+{% endblock %}

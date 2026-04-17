@@ -1,0 +1,46 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Objetivos de Desarrollo Sostenible</h2>
+
+<a href="/objetivo_desarrollo_sostenible/crear">
+Crear nuevo objetivo
+</a>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Categoria</th>
+<th>Acciones</th>
+</tr>
+
+{% for o in datos %}
+
+<tr>
+
+<td>{{ o.id }}</td>
+<td>{{ o.nombre }}</td>
+<td>{{ o.categoria }}</td>
+
+<td>
+
+<a href="/objetivo_desarrollo_sostenible/editar/{{ o.id }}">
+Editar
+</a>
+
+<a href="/objetivo_desarrollo_sostenible/eliminar/{{ o.id }}">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

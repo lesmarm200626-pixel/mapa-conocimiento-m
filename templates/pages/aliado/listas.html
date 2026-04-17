@@ -1,0 +1,52 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Aliados</h2>
+
+<a href="/aliado/crear">
+Crear nuevo aliado
+</a>
+
+<table border="1">
+
+<tr>
+<th>NIT</th>
+<th>Razón Social</th>
+<th>Contacto</th>
+<th>Correo</th>
+<th>Teléfono</th>
+<th>Ciudad</th>
+<th>Acciones</th>
+</tr>
+
+{% for a in datos %}
+
+<tr>
+
+<td>{{ a.nit }}</td>
+<td>{{ a.razon_social }}</td>
+<td>{{ a.nombre_contacto }}</td>
+<td>{{ a.correo }}</td>
+<td>{{ a.telefono }}</td>
+<td>{{ a.ciudad }}</td>
+
+<td>
+
+<a href="/aliado/editar/{{ a.nit }}">
+Editar
+</a>
+
+<a href="/aliado/eliminar/{{ a.nit }}">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
